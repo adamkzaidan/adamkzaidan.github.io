@@ -77,6 +77,7 @@ const pages = {
   ${entry('Education', 'Georgia Tech', '<p>Ph.D. in Mathematics, in progress.</p>')}
   ${entry('Education', 'Florida Atlantic University', '<p>B.S. in Mathematics, summa cum laude, 2024. My undergraduate dynamics research was advised by Jason Mireles-James.</p>')}
   ${entry('Honors', 'Fellowships', '<ul><li>NSF Graduate Research Fellowship, 2024</li><li>Georgia Tech President’s Fellowship, 2024</li><li>David L. Brown Fellowship, 2025</li></ul>')}
+  ${entry('Honors', 'Awards and Grants', '<ul><li>College of Science Graduate Career Connect Travel Grant, Georgia Institute of Technology (2027)</li></ul>')}
   ${entry('Contact', 'Professional contact', '<p>' + link(profile.email, 'mailto:' + profile.email) + '</p><div class="entry-links">' + [link('CV (PDF)', profile.cv), link('GitHub', profile.github), link('ORCID', profile.orcid)].join('') + '</div>', 'contact')}
   </section>`
 };
