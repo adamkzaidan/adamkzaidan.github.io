@@ -75,16 +75,16 @@ const pages = {
   activities: intro('Activities', 'Selected teaching, mentorship, and research presentations.') + `<section class="entries" aria-label="Activity timeline">${activities.map(item => entry(item.date + ' · ' + item.type, item.title, '<p>' + escape(item.detail) + '</p>' + (item.url ? link(item.type === 'Mentorship' ? 'Program information' : 'Presentation (PDF)', item.url) : ''))).join('')}</section>`,
   about: intro('About', 'I am a mathematics Ph.D. student at Georgia Tech, advised by Alex Blumenthal.') + `<section class="entries" aria-label="Biography and contact">
   <section class="entry" aria-labelledby="education-heading">
-    <h2 id="education-heading">Education</h2>
+    <h2 class="meta" id="education-heading">Education</h2>
     <div class="about-group">
       <section><h3>Georgia Tech</h3><p>Ph.D. in Mathematics, in progress.</p></section>
       <section><h3>Florida Atlantic University</h3><p>B.S. in Mathematics, summa cum laude, 2024. My undergraduate dynamics research was advised by Jason Mireles-James.</p></section>
     </div>
   </section>
   <section class="entry" aria-labelledby="honors-heading">
-    <h2 id="honors-heading">Honors</h2>
+    <h2 class="meta" id="honors-heading">Honors</h2>
     <div class="about-group">
-      <section><h3>Fellowships</h3><ul><li>NSF Graduate Research Fellowship, 2024</li><li>Georgia Tech President’s Fellowship, 2024</li><li>David L. Brown Fellowship, 2025</li></ul></section>
+      <section><h3>Fellowships</h3><ul><li>NSF Graduate Research Fellowship (2024)</li><li>Georgia Tech President’s Fellowship (2024)</li><li>David L. Brown Fellowship (2025)</li></ul></section>
       <section><h3>Awards and Grants</h3><ul><li>College of Science Graduate Career Connect Travel Grant, Georgia Institute of Technology (2027)</li></ul></section>
     </div>
   </section>
