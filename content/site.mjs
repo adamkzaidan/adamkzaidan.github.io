@@ -14,8 +14,8 @@ export const themes = [
   },
   {
     id: 'random-dynamics', title: 'Random dynamical systems',
-    detail: 'One system I study consists of two coupled copies of the standard map with a small random kick at each step. How far apart are the two largest Lyapunov exponents when the noise is very weak?',
-    reference: ['standard map', '/projects/#standard-map']
+    detail: 'I study the Lyapunov spectra of coupled standard maps under weak random perturbations, with an emphasis on quantitative lower bounds for the gap between the two largest exponents.',
+    reference: ['standard maps', '/projects/#standard-map']
   },
   {
     id: 'rigorous-computation', title: 'Rigorous computation',
