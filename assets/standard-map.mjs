@@ -46,7 +46,6 @@ function draw() {
   canvas.hidden = false;
   figure.querySelector('.fallback').hidden = true;
   figure.querySelector('.static-k').hidden = true;
-  figure.querySelector('.map-instruction').hidden = false;
   controls.hidden = false;
 }
 
@@ -56,7 +55,9 @@ function schedule() {
 
 function setRunning(next) {
   running = next;
-  button.textContent = next ? 'Pause sweep' : 'Play sweep';
+  button.textContent = next ? 'Pause' : 'Play';
+  button.setAttribute('aria-label', button.textContent + ' sweep of K');
+  button.classList.toggle('playing', next);
   clearInterval(timer);
   if (!running || !visible || document.hidden) return;
   timer = setInterval(() => {

@@ -7,7 +7,10 @@
     const button = document.querySelector('#theme');
     const update = () => {
       const light = root.dataset.theme === 'light';
-      button.textContent = light ? 'Dark mode' : 'Light mode';
+      const label = light ? 'Dark mode' : 'Light mode';
+      button.querySelector('span').textContent = label;
+      button.setAttribute('aria-label', 'Switch to ' + label.toLowerCase());
+      button.title = button.getAttribute('aria-label');
     };
     update();
     button.hidden = false;

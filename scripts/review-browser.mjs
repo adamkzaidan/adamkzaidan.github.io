@@ -62,19 +62,43 @@ try {
     await waitFor(() => evaluate(`document.querySelector('h1')?.textContent === ${JSON.stringify(heading)} && document.readyState === 'complete' && (${ready})`));
   }
 
-  for (const [layout, width, height] of [['desktop', 1440, 1020], ['tablet', 768, 1024], ['mobile', 390, 1080]]) {
+  const routes = ['/', '/research/', '/papers/', '/projects/', '/activities/', '/about/'];
+  const checkedLinks = new Set();
+  async function checkPage(path, layout, theme) {
+    await evaluate('document.fonts.ready.then(() => true)');
+    const context = [path, layout, theme].join(' ');
+    assert.equal(await evaluate('document.documentElement.dataset.theme'), theme, context);
+    assert.equal(await evaluate('document.documentElement.scrollWidth === document.documentElement.clientWidth'), true, context);
+    assert.equal(await evaluate('document.querySelectorAll("h1").length'), 1, context);
+    assert.equal(await evaluate('document.querySelectorAll("nav a").length'), routes.length, context);
+    assert.equal(await evaluate('document.querySelector("nav [aria-current]").pathname'), path, context);
+    assert.equal(await evaluate('document.querySelector("link[rel=canonical]").href'), 'https://adamzaidan.com' + path, context);
+    const links = await evaluate('[...document.links].filter(a => a.origin === location.origin).map(a => a.href)');
+    for (const href of links) {
+      if (checkedLinks.has(href)) continue;
+      const url = new URL(href);
+      const response = await fetch(url);
+      assert.equal(response.ok, true, href);
+      if (url.hash) assert.ok((await response.text()).includes('id="' + url.hash.slice(1) + '"'), href);
+      checkedLinks.add(href);
+    }
+  }
+  for (const [layout, width, height] of [['desktop', 1440, 1020], ['tablet', 768, 1024], ['narrow', 320, 1080], ['mobile', 390, 1080]]) {
     await send('Emulation.setDeviceMetricsOverride', {width,height,deviceScaleFactor:1,mobile:false});
     for (const theme of ['dark', 'light']) {
       await go('/', 'Adam Zaidan', '!document.querySelector(".controls").hidden');
       await evaluate(`if (document.documentElement.dataset.theme !== '${theme}') document.querySelector('#theme').click()`);
       await waitFor(() => evaluate(`document.documentElement.dataset.theme === '${theme}'`));
       await delay(200);
-      assert.equal(await evaluate('document.documentElement.scrollWidth === document.documentElement.clientWidth'), true, layout + ' ' + theme);
+      await checkPage('/', layout, theme);
       assert.equal(await evaluate('document.querySelector("output").value'), '0.95');
-      assert.equal(await evaluate('document.querySelectorAll("nav a").length'), 6);
-      if (layout !== 'tablet') {
+      if (layout === 'desktop' || layout === 'mobile') {
         const image = await send('Page.captureScreenshot', {captureBeyondViewport:false, format:'png'});
         await writeFile(join(destination, layout + '-' + theme + '.png'), Buffer.from(image.data, 'base64'));
+      }
+      for (const path of routes.slice(1)) {
+        await go(path, path[1].toUpperCase() + path.slice(2, -1));
+        await checkPage(path, layout, theme);
       }
     }
   }
@@ -86,32 +110,28 @@ try {
   await evaluate('document.querySelector(".controls button").click()');
   await waitFor(() => evaluate('document.querySelector("output").value !== "6.00"'));
   await send('Emulation.setEmulatedMedia', {features:[{name:'prefers-reduced-motion', value:'reduce'}]});
-  await waitFor(() => evaluate('document.querySelector(".controls button").textContent === "Play sweep"'));
-  await evaluate('document.querySelector(".controls button").click(); window.scrollTo(0, document.body.scrollHeight)');
+  await waitFor(() => evaluate('document.querySelector(".controls button").textContent === "Play"'));
+  // The whole profile can fit in a tall viewport. Scroll the plot completely out of view.
+  await send('Emulation.setDeviceMetricsOverride', {width:390,height:320,deviceScaleFactor:1,mobile:false});
+  await evaluate('document.querySelector(".plot").scrollIntoView({block:"center"})');
+  await waitFor(() => evaluate('document.querySelector(".plot").getBoundingClientRect().top >= 0'));
+  const before = await evaluate('document.querySelector("output").value');
+  await evaluate('document.querySelector(".controls button").click()');
+  await waitFor(async () => (await evaluate('document.querySelector("output").value')) !== before);
+  await evaluate('window.scrollTo(0, 0)');
+  await waitFor(() => evaluate('document.querySelector(".plot").getBoundingClientRect().top > innerHeight'));
   await delay(300);
   const stoppedValue = await evaluate('document.querySelector("output").value');
   await delay(500);
   assert.equal(await evaluate('document.querySelector("output").value'), stoppedValue);
-  for (const path of ['research', 'papers', 'projects', 'activities', 'about']) {
-    await go('/' + path + '/', path[0].toUpperCase() + path.slice(1));
-    assert.equal(await evaluate('document.documentElement.scrollWidth === document.documentElement.clientWidth'), true, path);
-    assert.equal(await evaluate('document.querySelector("nav [aria-current]").pathname'), '/' + path + '/');
-    const links = await evaluate('[...document.links].filter(a => a.origin === location.origin).map(a => a.href)');
-    for (const href of new Set(links)) {
-      const url = new URL(href);
-      assert.equal((await fetch(url)).ok, true, href);
-      if (url.hash) {
-        const html = await (await fetch(url)).text();
-        assert.ok(html.includes('id="' + url.hash.slice(1) + '"'), href);
-      }
-    }
-  }
+  await evaluate('document.querySelector(".plot").scrollIntoView({block:"center"})');
+  await waitFor(async () => (await evaluate('document.querySelector("output").value')) !== stoppedValue);
   await send('Emulation.setScriptExecutionDisabled', {value:true});
   await send('Page.navigate', {url:host + '/?static'});
   await waitFor(() => evaluate('location.search === "?static" && document.readyState === "complete"'));
   assert.equal(await evaluate('!document.querySelector(".fallback").hidden && document.querySelector(".controls").hidden'), true);
   assert.equal(await evaluate('document.documentElement.dataset.theme'), 'dark');
-  console.log('Browser checks passed at 1440, 768, and 390 px. Four homepage screenshots saved.');
+  console.log('All six pages passed in both themes at 1440, 768, 320 and 390 px. Four homepage screenshots saved.');
 } finally {
   socket?.close();
   chromium.kill();

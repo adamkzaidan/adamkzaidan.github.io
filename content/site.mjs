@@ -9,60 +9,65 @@ export const profile = {
 export const themes = [
   {
     id: 'ergodic-theory', title: 'Smooth ergodic theory',
-    question: 'What can we predict about a system over long periods of time?',
-    detail: 'Ergodic theory studies the statistical behavior of trajectories. In smooth dynamics, invariant measures describe where orbits spend their time, while Lyapunov exponents measure how quickly nearby trajectories separate or converge.'
+    detail: 'Lyapunov exponents describe how fast tangent vectors grow or shrink along an orbit. Vectors with different growth rates can point in nearly the same direction. In my work on Banach space cocycles, I use finite-time estimates to bound the angles between the corresponding subspaces.',
+    reference: ['Banach space cocycles', '/papers/#effective-met']
   },
   {
     id: 'random-dynamics', title: 'Random dynamical systems',
-    question: 'How does randomness change the long-term behavior of a system?',
-    detail: 'Random dynamics studies systems whose evolution depends on a sequence of random inputs. One way to study stability in these systems is to track how products of linearized maps amplify or contract small perturbations.'
+    detail: 'One system I study consists of two coupled copies of the standard map with a small random kick at each step. How far apart are the two largest Lyapunov exponents when the noise is very weak?',
+    reference: ['standard map', '/projects/#standard-map']
   },
   {
     id: 'rigorous-computation', title: 'Rigorous computation',
-    question: 'When can a numerical calculation support a proof?',
-    detail: 'Computer-assisted proofs combine computation with mathematical bounds. In finite- and infinite-dimensional dynamics, these bounds can control both numerical error and the effects of approximating the underlying system.'
+    detail: 'For a delay equation, the state is a whole segment of a solution. In DelayMaps.jl, I approximate that segment by a polynomial. A rigorous error bound has to account for both the polynomial approximation and the rounding errors in the arithmetic.',
+    reference: ['DelayMaps.jl', '/projects/#delay-maps']
   }
 ];
 
-// Add verified publications or public preprints here. Optional fields are
-// venue, abstract, arxiv (an arXiv URL), url (publisher or repository), bibtex.
+// Optional fields include venue, summary, abstract, arxiv, url and bibtex.
 export const papers = [
   {
     id: 'effective-met',
     title: 'Effective Multiplicative Ergodic Theorems for Banach Space Cocycles',
     authors: ['Adam Zaidan'],
     year: 2026,
-    venue: 'Preprint · arXiv:2610.31921',
-    arxiv: 'https://arxiv.org/abs/2610.31921'
+    venue: 'Preprint',
+    arxiv: 'https://arxiv.org/abs/2610.31921',
+    summary: 'I use finite-time volume growth to bound the angles between Oseledets subspaces in Banach spaces. One application is to random transfer operators acting on functions of bounded variation.'
   }
 ];
 
 export const projects = [
   {
-    id:'delay-maps', type:'Julia · Dynamical systems', title:'DelayMaps.jl',
-    summary:'Numerical tools for studying discrete-time models with memory.',
-    detail:'I developed a Julia package to compute invariant structures of compact delay maps, including equilibria and invariant circles, and to study their stability. The project began at Florida Atlantic University under Jason Mireles-James.',
-    links:[['Source code','https://github.com/adamkzaidan/DelayMaps.jl']]
+    id: 'delay-maps', title: 'DelayMaps.jl',
+    detail: 'I wrote this Julia package to compute equilibria and invariant circles of compact delay maps and study their stability. I began the project with Jason Mireles-James at Florida Atlantic University.',
+    link: ['Source code on GitHub', 'https://github.com/adamkzaidan/DelayMaps.jl']
   },
   {
-    id:'quadrature', type:'Numerical analysis', title:'Rigorous Gauss–Legendre quadrature',
-    summary:'Computing quadrature rules with rigorous bounds.',
-    detail:'In work supervised by Vincent Naudot at Florida Atlantic University, we developed methods for computing Gauss–Legendre quadrature rules at arbitrary precision and validating the computation with rigorous bounds.',
-    links:[]
+    id: 'quadrature', title: 'Gauss–Legendre quadrature',
+    detail: 'At Florida Atlantic University, I worked under Vincent Naudot on computing the nodes and weights of Gauss–Legendre quadrature rules to arbitrary precision, with rigorous error bounds.'
   },
   {
-    id:'standard-map', type:'JavaScript · Numerical experiment', title:'The standard map',
-    summary:'An interactive phase portrait of an area-preserving map.',
-    detail:'Each portrait samples trajectories at a fixed forcing parameter from the same deterministic set of initial conditions. The experiment shows how invariant curves, islands and regions of scattered points can coexist as the parameter changes.',
-    links:[['Try the experiment','/#standard-map']]
+    id: 'standard-map', title: 'The standard map',
+    detail: 'The standard map describes a rotor kicked at regular intervals. The kick strength K controls the change in momentum. The new momentum determines how far the rotor turns before the next kick. Both coordinates are taken modulo 2π.',
+    link: ['Interactive phase portrait', '/#standard-map']
   }
 ];
 
 export const activities = [
-  {date:'Spring 2026', type:'Teaching', title:'Teaching assistant, Multivariable Calculus', detail:'MATH 2551 · Georgia Tech'},
-  {date:'Fall 2025', type:'Teaching', title:'Teaching assistant, Multivariable Calculus', detail:'MATH 2551 · Georgia Tech'},
-  {date:'Fall 2025', type:'Mentorship', title:'Introduction to Dynamical Systems', detail:'Directed Reading Program · Georgia Tech', url:'https://sites.gatech.edu/gtatgt/sample-page/directed-reading-program/'},
-  {date:'Apr 2024', type:'Poster', title:'A Parameterization Method of Unstable Manifolds for DDEs', detail:'Research presentation', url:'https://sites.gatech.edu/adamzaidan/files/2024/10/ParamMethodPoster.pdf'},
-  {date:'Mar 2024', type:'Talk', title:'Parameterization Methods for Delay Maps', detail:'Research presentation', url:'https://sites.gatech.edu/adamzaidan/files/2024/10/ParamMethodPresentation.pdf'},
-  {date:'2022–2024', type:'Teaching', title:'Learning assistant, Calculus I and II', detail:'Florida Atlantic University'}
+  {
+    title: 'Teaching and mentorship',
+    items: [
+      {date: 'Fall 2025, Spring 2026', title: 'Multivariable Calculus (MATH 2551)', detail: 'Teaching assistant, Georgia Tech'},
+      {date: 'Fall 2025', title: 'Introduction to Dynamical Systems', detail: 'Mentor, Georgia Tech', link: ['Directed Reading Program', 'https://sites.gatech.edu/gtatgt/sample-page/directed-reading-program/']},
+      {date: '2022–2024', title: 'Calculus I and II', detail: 'Learning assistant, Florida Atlantic University'}
+    ]
+  },
+  {
+    title: 'Presentations',
+    items: [
+      {date: 'April 2024', title: 'A Parameterization Method of Unstable Manifolds for DDEs', link: ['Poster (PDF)', 'https://sites.gatech.edu/adamzaidan/files/2024/10/ParamMethodPoster.pdf']},
+      {date: 'March 2024', title: 'Parameterization Methods for Delay Maps', link: ['Slides (PDF)', 'https://sites.gatech.edu/adamzaidan/files/2024/10/ParamMethodPresentation.pdf']}
+    ]
+  }
 ];

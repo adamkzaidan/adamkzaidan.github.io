@@ -1,23 +1,50 @@
 <!doctype html>
 <html lang="en" data-theme="dark"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Research | Adam Zaidan</title><meta name="description" content="Research interests in smooth ergodic theory, random dynamical systems, and rigorous computation.">
-<link rel="canonical" href="https://adamkzaidan.github.io/research/">
-<meta property="og:title" content="Research | Adam Zaidan"><meta property="og:description" content="Research interests in smooth ergodic theory, random dynamical systems, and rigorous computation.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://adamkzaidan.github.io/research/">
+<title>Research | Adam Zaidan</title><meta name="description" content="Adam Zaidan’s research on Lyapunov exponents, Banach space cocycles, coupled standard maps, and rigorous computation.">
+<link rel="canonical" href="https://adamzaidan.com/research/">
+<meta property="og:title" content="Research | Adam Zaidan"><meta property="og:description" content="Adam Zaidan’s research on Lyapunov exponents, Banach space cocycles, coupled standard maps, and rigorous computation.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://adamzaidan.com/research/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://adamzaidan.com/#website","url":"https://adamzaidan.com/","name":"Adam Zaidan","author":{"@id":"https://adamzaidan.com/#person"}},{"@type":"Person","@id":"https://adamzaidan.com/#person","url":"https://adamzaidan.com/","name":"Adam Zaidan","sameAs":["https://orcid.org/0009-0000-5932-5553","https://github.com/adamkzaidan"]},{"@type":"WebPage","@id":"https://adamzaidan.com/research/#webpage","url":"https://adamzaidan.com/research/","name":"Research | Adam Zaidan","description":"Adam Zaidan’s research on Lyapunov exponents, Banach space cocycles, coupled standard maps, and rigorous computation.","isPartOf":{"@id":"https://adamzaidan.com/#website"}}]}</script>
 <script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/site.css"><link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
 
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="header"><div class="wrap bar"><a class="brand" href="/">Adam Zaidan</a>
-<nav aria-label="Primary navigation"><a href="/">Home</a><a href="/research/" aria-current="page">Research</a><a href="/papers/">Papers</a><a href="/projects/">Projects</a><a href="/activities/">Activities</a><a href="/about/">About</a></nav><button id="theme" hidden type="button">Light mode</button></div></header>
-<main class="wrap" id="main"><header class="page-head"><h1>Research</h1><p class="lead">I study the long-term behavior of dynamical systems, with interests in ergodic theory, randomness, and rigorous numerics.</p></header><section class="entries" aria-label="Research themes"><article class="entry" id="ergodic-theory"><div class="meta">Research theme</div>
-  <div><h2>Smooth ergodic theory</h2><p class="question">What can we predict about a system over long periods of time?</p><p>Ergodic theory studies the statistical behavior of trajectories. In smooth dynamics, invariant measures describe where orbits spend their time, while Lyapunov exponents measure how quickly nearby trajectories separate or converge.</p></div></article><article class="entry" id="random-dynamics"><div class="meta">Research theme</div>
-  <div><h2>Random dynamical systems</h2><p class="question">How does randomness change the long-term behavior of a system?</p><p>Random dynamics studies systems whose evolution depends on a sequence of random inputs. One way to study stability in these systems is to track how products of linearized maps amplify or contract small perturbations.</p></div></article><article class="entry" id="rigorous-computation"><div class="meta">Research theme</div>
-  <div><h2>Rigorous computation</h2><p class="question">When can a numerical calculation support a proof?</p><p>Computer-assisted proofs combine computation with mathematical bounds. In finite- and infinite-dimensional dynamics, these bounds can control both numerical error and the effects of approximating the underlying system.</p></div></article>
-  <article class="entry"><div class="meta">Related work</div>
-  <div><h2>Computation and dynamics</h2><p>My work on compact delay maps and validated quadrature grew out of computational research at Florida Atlantic University.</p><a href="/projects/">Research projects</a></div></article></section></main>
-<footer class="site-footer"><div class="wrap footer-inner"><span>Adam Zaidan · Georgia Tech Mathematics</span>
-<div class="footer-links"><a href="mailto:adam.zaidan@gatech.edu">Email</a><a href="https://c14750.wpmucdn.com/4717/files/2026/01/CV-4.pdf">CV (PDF)</a><a href="https://orcid.org/0009-0000-5932-5553">ORCID</a></div></div></footer>
+<header class="header wrap">
+  <nav aria-label="Primary navigation"><a href="/">Home</a><a href="/research/" aria-current="page">Research</a><a href="/papers/">Papers</a><a href="/projects/">Projects</a><a href="/activities/">Activities</a><a href="/about/">About</a></nav>
+  <button id="theme" hidden type="button">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+      <path class="moon" d="M21 13A9.2 9.2 0 0 1 11 3a9.1 9.1 0 1 0 10 10Z"/>
+    </svg>
+    <span>Light mode</span>
+  </button>
+</header>
+<main class="wrap" id="main">
+  <h1>Research</h1>
+  <section class="entry" id="ergodic-theory">
+    <h2>Smooth ergodic theory</h2>
+    <div><p>Lyapunov exponents describe how fast tangent vectors grow or shrink along an orbit. Vectors with different growth rates can point in nearly the same direction. In my work on <a href="/papers/#effective-met">Banach space cocycles</a>, I use finite-time estimates to bound the angles between the corresponding subspaces.</p>
+
+
+    </div>
+  </section><section class="entry" id="random-dynamics">
+    <h2>Random dynamical systems</h2>
+    <div><p>One system I study consists of two coupled copies of the <a href="/projects/#standard-map">standard map</a> with a small random kick at each step. How far apart are the two largest Lyapunov exponents when the noise is very weak?</p>
+
+
+    </div>
+  </section><section class="entry" id="rigorous-computation">
+    <h2>Rigorous computation</h2>
+    <div><p>For a delay equation, the state is a whole segment of a solution. In <a href="/projects/#delay-maps">DelayMaps.jl</a>, I approximate that segment by a polynomial. A rigorous error bound has to account for both the polynomial approximation and the rounding errors in the arithmetic.</p>
+
+
+    </div>
+  </section>
+</main>
+<footer class="wrap" id="contact" aria-label="Contact">
+  <a href="/">Adam Zaidan</a>
+  <div class="contact-links"><a href="mailto:adam.zaidan@gatech.edu">adam.zaidan@gatech.edu</a><a href="https://c14750.wpmucdn.com/4717/files/2026/01/CV-4.pdf">CV (PDF)</a><a href="https://github.com/adamkzaidan">GitHub</a><a href="https://orcid.org/0009-0000-5932-5553">ORCID</a></div>
+</footer>
 </body></html>
